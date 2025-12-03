@@ -63,8 +63,7 @@ class ItemExpander implements ItemExpanderInterface
      */
     protected function filterNonSplittableItems(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
-        $clonedCartChangeTransfer = (new CartChangeTransfer())
-            ->fromArray($cartChangeTransfer->toArray());
+        $clonedCartChangeTransfer = clone $cartChangeTransfer;
 
         return $this->executeNonSplittableItemFilterPlugins($clonedCartChangeTransfer);
     }
