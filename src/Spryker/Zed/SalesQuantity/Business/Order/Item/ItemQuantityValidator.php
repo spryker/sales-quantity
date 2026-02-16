@@ -56,6 +56,7 @@ class ItemQuantityValidator implements ItemQuantityValidatorInterface
      */
     protected function isBundledItem(ItemTransfer $itemTransfer)
     {
+        // @phpstan-ignore function.alreadyNarrowedType (BC check for supporting older transfer versions)
         if (!method_exists($itemTransfer, 'getBundleItemIdentifier')) {
             return false;
         }
