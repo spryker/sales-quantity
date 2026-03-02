@@ -12,11 +12,6 @@ use Generated\Shared\Transfer\ItemTransfer;
 
 class ItemTransformer implements ItemTransformerInterface
 {
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return \Generated\Shared\Transfer\ItemCollectionTransfer
-     */
     public function transformNonSplittableItem(ItemTransfer $itemTransfer): ItemCollectionTransfer
     {
         return (new ItemCollectionTransfer())->addItem($itemTransfer);

@@ -25,9 +25,6 @@ use Spryker\Zed\SalesQuantity\Communication\Plugin\SalesExtension\NonSplittableI
  */
 class NonSplittableItemsTransformerStrategyPluginTest extends Unit
 {
-    /**
-     * @return void
-     */
     public function testIsApplicable(): void
     {
         $plugin = new NonSplittableItemTransformerStrategyPlugin();

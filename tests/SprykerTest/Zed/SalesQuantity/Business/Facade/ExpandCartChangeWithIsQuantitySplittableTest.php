@@ -36,9 +36,6 @@ class ExpandCartChangeWithIsQuantitySplittableTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     public function testExpandCartChangeWithIsQuantitySplittableExecutesFilterPluginStack(): void
     {
         // Arrange

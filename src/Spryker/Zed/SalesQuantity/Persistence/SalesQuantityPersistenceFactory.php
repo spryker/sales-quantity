@@ -17,9 +17,6 @@ use Spryker\Zed\SalesQuantity\SalesQuantityDependencyProvider;
  */
 class SalesQuantityPersistenceFactory extends AbstractPersistenceFactory
 {
-    /**
-     * @return \Orm\Zed\Product\Persistence\SpyProductQuery
-     */
     public function getProductPropelQuery(): SpyProductQuery
     {
         return $this->getProvidedDependency(SalesQuantityDependencyProvider::PROPEL_QUERY_PRODUCT);

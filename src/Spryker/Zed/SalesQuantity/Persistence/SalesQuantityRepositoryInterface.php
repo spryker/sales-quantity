@@ -9,11 +9,6 @@ namespace Spryker\Zed\SalesQuantity\Persistence;
 
 interface SalesQuantityRepositoryInterface
 {
-    /**
-     * @param string $productConcreteSku
-     *
-     * @return bool
-     */
     public function isProductQuantitySplittable(string $productConcreteSku): bool;
 
     /**

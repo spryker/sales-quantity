@@ -15,11 +15,6 @@ use Spryker\Zed\Kernel\Persistence\AbstractRepository;
  */
 class SalesQuantityRepository extends AbstractRepository implements SalesQuantityRepositoryInterface
 {
-    /**
-     * @param string $productConcreteSku
-     *
-     * @return bool
-     */
     public function isProductQuantitySplittable(string $productConcreteSku): bool
     {
         return (bool)$this->getFactory()

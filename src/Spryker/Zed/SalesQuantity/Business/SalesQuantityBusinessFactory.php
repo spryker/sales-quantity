@@ -22,9 +22,6 @@ use Spryker\Zed\SalesQuantity\SalesQuantityDependencyProvider;
  */
 class SalesQuantityBusinessFactory extends AbstractBusinessFactory
 {
-    /**
-     * @return \Spryker\Zed\SalesQuantity\Business\Order\Item\ItemTransformerInterface
-     */
     public function createItemTransformer(): ItemTransformerInterface
     {
         return new ItemTransformer();
@@ -51,9 +48,6 @@ class SalesQuantityBusinessFactory extends AbstractBusinessFactory
         return $this->getProvidedDependency(SalesQuantityDependencyProvider::FACADE_PRODUCT);
     }
 
-    /**
-     * @return \Spryker\Zed\SalesQuantity\Business\Discount\DiscountableItem\DiscountableItemTransformerInterface
-     */
     public function createDiscountableItemTransformer(): DiscountableItemTransformerInterface
     {
         return new DiscountableItemTransformer();

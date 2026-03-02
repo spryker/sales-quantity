@@ -17,19 +17,11 @@ class ItemQuantityValidator implements ItemQuantityValidatorInterface
      */
     protected $config;
 
-    /**
-     * @param \Spryker\Zed\SalesQuantity\SalesQuantityConfig $config
-     */
     public function __construct(SalesQuantityConfig $config)
     {
         $this->config = $config;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return bool
-     */
     public function isItemQuantitySplittable(ItemTransfer $itemTransfer): bool
     {
         if ($this->isBundledItem($itemTransfer)) {
@@ -97,11 +89,6 @@ class ItemQuantityValidator implements ItemQuantityValidatorInterface
         return false;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\ItemTransfer $itemTransfer
-     *
-     * @return bool
-     */
     protected function isNonSplittableQuantityThresholdReachedForBundledItem(ItemTransfer $itemTransfer): bool
     {
         $nonSplittableThreshold = $this->config->getBundledItemNonSplitQuantityThreshold();

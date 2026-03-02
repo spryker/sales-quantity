@@ -21,11 +21,6 @@ class DiscountableItemTransformer implements DiscountableItemTransformerInterfac
      */
     protected const PLUGIN_CALCULATOR_PERCENTAGE = 'PLUGIN_CALCULATOR_PERCENTAGE';
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountableItemTransformerTransfer $discountableItemTransformerTransfer
-     *
-     * @return \Generated\Shared\Transfer\DiscountableItemTransformerTransfer
-     */
     public function transformNonSplittableDiscountableItem(
         DiscountableItemTransformerTransfer $discountableItemTransformerTransfer
     ): DiscountableItemTransformerTransfer {
@@ -64,11 +59,6 @@ class DiscountableItemTransformer implements DiscountableItemTransformerInterfac
         return $discountableItemTransformerTransfer;
     }
 
-    /**
-     * @param float $itemDiscountAmount
-     *
-     * @return int
-     */
     protected function roundItemDiscountAmount(float $itemDiscountAmount): int
     {
         if ($itemDiscountAmount > 0 && $itemDiscountAmount < 1) {
@@ -78,11 +68,6 @@ class DiscountableItemTransformer implements DiscountableItemTransformerInterfac
         return (int)round($itemDiscountAmount);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountTransfer $discountTransfer
-     *
-     * @return \Generated\Shared\Transfer\CalculatedDiscountTransfer
-     */
     protected function createBaseCalculatedDiscountTransfer(DiscountTransfer $discountTransfer): CalculatedDiscountTransfer
     {
         $calculatedDiscountTransfer = new CalculatedDiscountTransfer();
@@ -91,13 +76,6 @@ class DiscountableItemTransformer implements DiscountableItemTransformerInterfac
         return $calculatedDiscountTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountableItemTransfer $discountableItemTransfer
-     * @param \Generated\Shared\Transfer\DiscountTransfer $discountTransfer
-     * @param int $iterationUnitPrice
-     *
-     * @return int
-     */
     protected function calculatePriorityIterationUnitPrice(
         DiscountableItemTransfer $discountableItemTransfer,
         DiscountTransfer $discountTransfer,
@@ -112,12 +90,6 @@ class DiscountableItemTransformer implements DiscountableItemTransformerInterfac
         return $iterationUnitPrice;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountableItemTransfer $discountableItemTransfer
-     * @param \Generated\Shared\Transfer\DiscountTransfer $discountTransfer
-     *
-     * @return bool
-     */
     protected function isDiscountPriorityIterationApplicable(
         DiscountableItemTransfer $discountableItemTransfer,
         DiscountTransfer $discountTransfer

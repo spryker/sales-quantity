@@ -29,9 +29,6 @@ class SalesQuantityBusinessTester extends Actor
 {
     use _generated\SalesQuantityBusinessTesterActions;
 
-    /**
-     * @return bool
-     */
     public function discountPriorityFieldExists(): bool
     {
         return property_exists(SpyDiscount::class, 'priority');

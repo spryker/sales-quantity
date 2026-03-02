@@ -32,11 +32,6 @@ class SalesQuantityDependencyProvider extends AbstractBundleDependencyProvider
      */
     public const PLUGINS_NON_SPLITTABLE_ITEM_FILTER = 'PLUGINS_NON_SPLITTABLE_ITEM_FILTER';
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function provideBusinessLayerDependencies(Container $container): Container
     {
         $container = $this->addProductFacade($container);
@@ -61,11 +56,6 @@ class SalesQuantityDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     public function providePersistenceLayerDependencies(Container $container): Container
     {
         $container = $this->addProductPropelQuery($container);
@@ -73,11 +63,6 @@ class SalesQuantityDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addProductPropelQuery(Container $container): Container
     {
         $container->set(static::PROPEL_QUERY_PRODUCT, $container->factory(function (): SpyProductQuery {
@@ -87,11 +72,6 @@ class SalesQuantityDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Zed\Kernel\Container $container
-     *
-     * @return \Spryker\Zed\Kernel\Container
-     */
     protected function addNonSplittableItemFilterPlugins(Container $container): Container
     {
         $container->set(static::PLUGINS_NON_SPLITTABLE_ITEM_FILTER, function () {

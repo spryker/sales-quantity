@@ -34,11 +34,6 @@ class ItemExpander implements ItemExpanderInterface
         $this->nonSplittableItemFilterPlugins = $nonSplittableItemFilterPlugins;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     public function expandCartChangeWithIsQuantitySplittable(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
         $filteredCartChangeTransfer = $this->filterNonSplittableItems($cartChangeTransfer);
@@ -56,11 +51,6 @@ class ItemExpander implements ItemExpanderInterface
         return $cartChangeTransfer;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     protected function filterNonSplittableItems(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
         $clonedCartChangeTransfer = clone $cartChangeTransfer;
@@ -68,11 +58,6 @@ class ItemExpander implements ItemExpanderInterface
         return $this->executeNonSplittableItemFilterPlugins($clonedCartChangeTransfer);
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\CartChangeTransfer $cartChangeTransfer
-     *
-     * @return \Generated\Shared\Transfer\CartChangeTransfer
-     */
     protected function executeNonSplittableItemFilterPlugins(CartChangeTransfer $cartChangeTransfer): CartChangeTransfer
     {
         foreach ($this->nonSplittableItemFilterPlugins as $isQuantitySplittableFilterPlugin) {

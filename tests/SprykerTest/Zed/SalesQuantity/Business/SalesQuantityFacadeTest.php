@@ -64,9 +64,6 @@ class SalesQuantityFacadeTest extends Unit
      */
     protected $facade;
 
-    /**
-     * @return void
-     */
     public function setUp(): void
     {
         parent::setUp();
@@ -81,9 +78,6 @@ class SalesQuantityFacadeTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testTransformNonSplittableItemShouldNotSplitItems(): void
     {
         $itemTransfer = (new ItemTransfer())->setQuantity(static::QUANTITY);
@@ -96,9 +90,6 @@ class SalesQuantityFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testExpandItemsShouldPreSetBdValuesToItemTransfer(): void
     {
         $this->saveData(true);
@@ -120,9 +111,6 @@ class SalesQuantityFacadeTest extends Unit
         }
     }
 
-    /**
-     * @return void
-     */
     public function testTransformDiscountableItemShouldBeUsedNonSplitTransformation(): void
     {
         $discountableItemTransfer = $this->createDiscountableItemTransfer();
@@ -291,9 +279,6 @@ class SalesQuantityFacadeTest extends Unit
         $this->assertSame($expectedResult, $actualResult);
     }
 
-    /**
-     * @return array
-     */
     public function thresholds(): array
     {
         return [
@@ -304,11 +289,6 @@ class SalesQuantityFacadeTest extends Unit
         ];
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\DiscountableItemTransfer $discountableItemTransfer
-     *
-     * @return \Generated\Shared\Transfer\DiscountableItemTransformerTransfer
-     */
     protected function createDiscountableItemTransformerTransfer(DiscountableItemTransfer $discountableItemTransfer): DiscountableItemTransformerTransfer
     {
         $discountTransfer = (new DiscountTransfer())->setIdDiscount(1);
@@ -325,9 +305,6 @@ class SalesQuantityFacadeTest extends Unit
         return $discountableItemTransformerTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\DiscountableItemTransfer
-     */
     protected function createDiscountableItemTransfer(): DiscountableItemTransfer
     {
         $discountableItemTransfer = new DiscountableItemTransfer();
@@ -337,11 +314,6 @@ class SalesQuantityFacadeTest extends Unit
         return $discountableItemTransfer;
     }
 
-    /**
-     * @param bool $isQuantitySplittable
-     *
-     * @return void
-     */
     protected function saveData(bool $isQuantitySplittable): void
     {
         $productAbstract = SpyProductAbstractQuery::create()
